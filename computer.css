@@ -1,0 +1,33 @@
+/* Original CSS notebook: lid, hinge, deck, keyboard and trackpad. */
+html,body{overflow-x:clip}
+.hero{gap:58px}
+.laptop-scene{perspective:1200px;padding:28px 0 18px;isolation:isolate}
+.laptop-scene:before{inset:-10% -18%;background:radial-gradient(ellipse,#346dc22c,transparent 65%)}
+.laptop{--computer-rx:8deg;--computer-ry:-17deg;position:relative;display:block;width:100%;aspect-ratio:1.28;height:auto;transform-style:preserve-3d;transform:rotateX(var(--computer-rx)) rotateY(var(--computer-ry)) rotateZ(-3deg);transition:transform .45s cubic-bezier(.2,.7,.2,1)!important;cursor:pointer;z-index:2}
+.laptop:hover{transform:rotateX(var(--computer-rx)) rotateY(var(--computer-ry)) rotateZ(-3deg)}
+.laptop:focus-visible{outline:2px solid var(--gold);outline-offset:18px;border-radius:12px}
+.laptop-screen{position:absolute;top:0;left:4%;width:92%;height:69%;padding:14px 10px 24px;display:block;border:1px solid #72839c;border-bottom:1px solid #526582;border-radius:12px 12px 5px 5px;background:linear-gradient(130deg,#28354b,#101926 65%);transform:translateZ(8px) rotateX(-9deg);transform-origin:center bottom;transform-style:preserve-3d;box-shadow:0 1px 0 #9babc0,2px 1px 0 #33445e,4px 2px 0 #24334a,6px 3px 0 #0e1725,0 25px 55px #0009}
+.laptop-screen:before{content:'';position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(145deg,#34445c,#111b2b);transform:translateZ(-8px);box-shadow:0 0 0 1px #536580;backface-visibility:hidden}
+.laptop-screen:after{content:'D.';position:absolute;bottom:5px;left:0;width:100%;text-align:center;font:600 10px 'Segoe UI',sans-serif;color:var(--gold);letter-spacing:.05em}
+.laptop-screen img{width:100%;height:100%;object-fit:cover;object-position:top;border:1px solid #060c15;border-radius:3px;filter:none;position:relative;box-shadow:0 0 15px #618fd426}
+.laptop-camera{top:5px;width:4px;height:4px;background:#456889;box-shadow:0 0 0 2px #101621}
+.laptop-hinge{position:absolute;left:9%;top:68%;width:82%;height:9px;border-radius:5px;background:linear-gradient(#64768e,#152339,#65778f);transform:translateZ(4px);z-index:3}
+.laptop-deck{display:block;position:absolute;top:69%;left:0;width:100%;height:43%;border-radius:4px 4px 12px 12px;border:1px solid #8291a5;background:linear-gradient(125deg,#718097,#33455f 45%,#61748e);transform:translateZ(8px) rotateX(62deg);transform-origin:center top;transform-style:preserve-3d;box-shadow:inset 0 1px 0 #b8c4d5}
+.keyboard{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;position:absolute;top:10%;left:10%;width:80%;height:49%;padding:5px;border-radius:4px;background:#172238;box-shadow:inset 0 0 0 1px #0a1220}
+.key{display:block;border-radius:2px;background:linear-gradient(135deg,#344761,#18263c);border:1px solid #7185a74d;border-bottom:2px solid #080e19;box-shadow:0 0 2px #90b7ff35}
+.key-gold{background:linear-gradient(135deg,#84764e,#403b2d);border-color:#c9ac6d99}
+.speaker{position:absolute;top:13%;width:3%;height:43%;background:repeating-linear-gradient(0deg,#152239 0 1px,transparent 1px 4px);opacity:.8}.speaker-left{left:4%}.speaker-right{right:4%}
+.trackpad{position:absolute;top:65%;left:35%;width:30%;height:27%;border:1px solid #1c2f4b;border-top-color:#99a8bb;border-radius:4px;background:linear-gradient(135deg,#5a6d86,#435770);box-shadow:inset 0 1px 4px #0d182233}
+.deck-edge{position:absolute;top:100%;left:0;width:100%;height:12px;border-radius:0 0 6px 6px;background:linear-gradient(#677a96,#1f2d44);transform-origin:top;transform:rotateX(-90deg);border-bottom:1px solid #7b8ba5}
+.laptop-base{position:absolute;top:69%;left:0;width:100%;height:43%;margin:0;border-radius:4px 4px 12px 12px;background:#1c2b42;transform:translateZ(-4px) rotateX(62deg);transform-origin:center top;box-shadow:none}
+.laptop-base:after{display:none}
+.computer-shadow{position:absolute;left:4%;top:66%;width:96%;height:90px;border-radius:50%;background:radial-gradient(ellipse,#000c,transparent 70%);filter:blur(8px);transform:rotate(-5deg);z-index:0;pointer-events:none}
+.floating-tech{margin-top:-12px;z-index:3;pointer-events:none}.floating-tech span{width:48px;height:48px;font-size:.8rem;border-radius:7px;box-shadow:0 10px 25px #0006}
+.code-symbol{top:0;left:-14px;font-size:2rem;z-index:3}
+.laptop-caption{position:relative;margin-top:23px;font-size:.8rem;line-height:1.5;color:#afbed3}
+.faq{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;padding-block:10px 80px}.faq h2{font-size:2rem;line-height:1.2;margin-top:16px}.faq>div>p:last-child{color:var(--muted);margin-top:18px}.faq .eyebrow{color:var(--gold)}
+.faq-items details{border-bottom:1px solid var(--line);padding-block:20px}.faq-items details:first-child{padding-top:0}.faq-items summary{font-size:1rem;cursor:pointer;font-weight:600;list-style:none;display:flex;gap:20px;justify-content:space-between}.faq-items summary::-webkit-details-marker{display:none}.faq-items summary:after{content:'+';color:var(--gold);font-size:1.2rem}.faq-items details[open] summary:after{content:'−'}.faq-items details p{font-size:.94rem;color:var(--muted);line-height:1.8;margin-top:15px}.faq-items summary:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.floating-whatsapp{position:fixed;right:24px;bottom:24px;z-index:10;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#dfbb73;color:#111b2b;border:1px solid #fae0a4;box-shadow:0 8px 28px #0007;transition:transform .2s}.floating-whatsapp svg{width:28px;height:28px}.floating-whatsapp:hover{transform:translateY(-3px)}
+@media(max-width:900px){.hero{gap:30px}.keyboard{gap:2px;padding:4px}.laptop-screen{padding:12px 8px 21px}.faq{gap:40px}}
+@media(max-width:700px){.laptop-scene{width:min(440px,90%);padding-top:20px}.hero{gap:45px}.code-symbol{left:-5px;top:-15px}.laptop-caption{font-size:.75rem;margin-top:22px}.faq{grid-template-columns:1fr;gap:28px;padding-bottom:55px}.floating-whatsapp{right:15px;bottom:15px;width:48px;height:48px}.keyboard{gap:2px}.floating-tech{margin-top:-5px}}
+@media(max-width:380px){.laptop-scene{width:92%}.keyboard{gap:1px;padding:3px}.laptop-screen{padding:10px 6px 18px}.laptop-screen:after{font-size:9px;bottom:4px}.floating-tech span{width:41px;height:41px}.laptop-caption{font-size:.75rem}}
