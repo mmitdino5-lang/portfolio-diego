@@ -144,43 +144,104 @@ computerScene.addEventListener('pointerleave', () => {
   computer.style.removeProperty('--computer-ry');
 });
 
-// Type and erase only the visual subtitle; screen readers get a stable phrase.
-const typedRole = document.querySelector('#typed-role');
-if (typedRole) {
-  const rolePhrase = 'Desenvolvedor de sites';
-  const letters = Array.from(rolePhrase);
-  let letterIndex = 0;
-  let typingCycle = 0;
-  let deletingRole = false;
-  let roleTimer;
-  function scheduleRole(delay) {
-    clearTimeout(roleTimer);
-    if (!document.hidden) roleTimer = setTimeout(advanceRole, delay);
-  }
-  function advanceRole() {
-    if (document.hidden) return;
-    if (!deletingRole) {
-      letterIndex++;
-      typedRole.textContent = letters.slice(0, letterIndex).join('');
-      if (letterIndex === letters.length) {
-        typingCycle++;
-        if (typingCycle >= 3) return;
-        deletingRole = true;
-        scheduleRole(2600);
-      } else scheduleRole(76 + (letterIndex % 4) * 12);
-    } else {
-      letterIndex--;
-      typedRole.textContent = letters.slice(0, letterIndex).join('');
-      if (letterIndex === 0) {
-        deletingRole = false;
-        scheduleRole(600);
-      } else scheduleRole(42);
-    }
-  }
-  typedRole.textContent = '';
-  scheduleRole(450);
-  document.addEventListener('visibilitychange', () => {
-    clearTimeout(roleTimer);
-    if (!document.hidden && typingCycle < 3) scheduleRole(250);
-  });
+
+// Type static text when its section enters the screen. Preserve the full accessible text.
+const typingSelector = [
+  'main h1', 'main h2', 'main h3', 'main p', '.header nav a',
+  '.hero-actions a', '.project-info .button', '.card-info .text-link',
+  '.about-details>span', '.faq summary', '.contact .button', '.footer p',
+  '.mock-top>span:not(.mock-logo)', '.mock-toolbar>span',
+  '.mock-stats>div>span', '.chart-title', '.calendar-title>strong',
+  '.calendar-title>span', '.appointment strong', '.product-info strong',
+  '.product-info>div>span', '.product-caption', '.chart-labels>span'
+].join(',');
+const typingStates = [];
+const typingActive = new Set();
+let textFrame = 0;
+function finishText(state) {
+  state.chars.forEach(char => char.classList.add('is-typed'));
+  state.cursor?.classList.remove('typing-caret');
+  state.done = true;
+  typingActive.delete(state);
 }
+document.querySelectorAll(typingSelector).forEach((element, index) => {
+  if (element.parentElement?.closest('.typing-target')) return;
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.textContent.trim() && !node.parentElement.closest('svg, [aria-hidden="true"], .cursor, .type-run')) nodes.push(node);
+  }
+  const chars = [];
+  nodes.forEach(node => {
+    const text = node.textContent;
+    const run = document.createElement('span');
+    run.className = 'type-run';
+    const accessible = document.createElement('span');
+    accessible.className = 'type-a11y';
+    accessible.textContent = text;
+    const visual = document.createElement('span');
+    visual.className = 'type-visible';
+    visual.setAttribute('aria-hidden', 'true');
+    Array.from(text).forEach(letter => {
+      const char = document.createElement('span');
+      char.className = 'type-char';
+      char.textContent = letter;
+      visual.append(char);
+      chars.push(char);
+    });
+    run.append(accessible, visual);
+    node.replaceWith(run);
+  });
+  if (!chars.length) return;
+  element.classList.add('typing-target');
+  const state = { element, chars, shown: 0, done: false, started: false, cursor: null,
+    duration: Math.min(2400, Math.max(550, chars.length * 34)), delay: (index % 3) * 85 };
+  typingStates.push(state);
+  element.addEventListener('focusin', () => finishText(state));
+});
+function animateText(now) {
+  textFrame = 0;
+  typingActive.forEach(state => {
+    if (state.done || !state.element.isConnected) { typingActive.delete(state); return; }
+    const progress = Math.min(1, Math.max(0, (now - state.start) / state.duration));
+    const count = Math.min(state.chars.length, Math.floor(progress * state.chars.length));
+    if (count > state.shown) {
+      state.cursor?.classList.remove('typing-caret');
+      for (let index = state.shown; index < count; index++) state.chars[index].classList.add('is-typed');
+      state.cursor = state.chars[count - 1];
+      state.cursor.classList.add('typing-caret');
+      state.shown = count;
+    }
+    if (progress === 1) {
+      state.done = true;
+      typingActive.delete(state);
+      setTimeout(() => state.cursor?.classList.remove('typing-caret'), 950);
+    }
+  });
+  if (typingActive.size) textFrame = requestAnimationFrame(animateText);
+}
+function startVisibleText() {
+  typingStates.forEach(state => {
+    if (state.done || state.started || !state.element.getClientRects().length) return;
+    const rect = state.element.getBoundingClientRect();
+    if (rect.top >= innerHeight - 45 || rect.bottom <= 0) return;
+    state.started = true;
+    state.start = performance.now() + state.delay;
+    typingActive.add(state);
+  });
+  if (typingActive.size && !textFrame) textFrame = requestAnimationFrame(animateText);
+}
+let typingScrollFrame = 0;
+function queueVisibleText() {
+  if (typingScrollFrame) return;
+  typingScrollFrame = requestAnimationFrame(() => { typingScrollFrame = 0; startVisibleText(); });
+}
+window.addEventListener('scroll', queueVisibleText, { passive: true });
+window.addEventListener('resize', queueVisibleText, { passive: true });
+window.addEventListener('pageshow', queueVisibleText);
+document.querySelectorAll('details').forEach(details => details.addEventListener('toggle', queueVisibleText));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) queueVisibleText();
+});
+startVisibleText();
