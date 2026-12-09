@@ -69,6 +69,11 @@ document.querySelectorAll('[data-period]').forEach(button => button.addEventList
   document.querySelector('#demo-visits').textContent = data.visits;
   document.querySelectorAll('[data-period]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   document.querySelectorAll('.bar-chart i').forEach((bar, index) => bar.style.setProperty('--bar', `${data.bars[index]}%`));
+  const path = button.dataset.period === 'month' ? 'M 12 121 C 38 121 38 105 67 102 S 109 99 135 104 S 175 62 207 67 S 251 35 278 46 S 322 13 350 8' : 'M 12 116 C 38 116 34 86 67 91 S 107 126 135 82 S 180 92 207 58 S 251 80 278 38 S 322 52 350 15';
+  const chartLine = document.querySelector('.growth-line');
+  const chartArea = document.querySelector('.growth-area');
+  if (chartLine) chartLine.setAttribute('d', path);
+  if (chartArea) chartArea.setAttribute('d', path + ' L350 138 L12 138Z');
 }));
 document.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('[data-day]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
@@ -80,7 +85,7 @@ document.querySelectorAll('[data-lamp]').forEach(button => button.addEventListen
   document.querySelector('#demo-finish').textContent = button.dataset.lamp === 'blue' ? 'Azul acetinado' : 'Dourado acetinado';
 }));
 // Reveal sections as they enter the viewport, including a short fade on reduced motion.
-const revealItems = [...document.querySelectorAll('.interface-card, .featured-project, .project-card, .about-grid, .section-heading, .knowledge > h2, .knowledge-intro, .faq, .contact')];
+const revealItems = [...document.querySelectorAll('.showcase-card, .interface-card, .featured-project, .project-card, .about-grid, .section-heading, .knowledge > h2, .knowledge-intro, .faq, .contact')];
 const pendingReveals = new Set();
 function showReveal(item) {
   item.classList.remove('reveal-pending');
@@ -148,7 +153,7 @@ computerScene.addEventListener('pointerleave', () => {
 
 // Type static text when its section enters the screen. Preserve the full accessible text.
 const typingSelector = [
-  'main h1', 'main h2', 'main h3', 'main p', '.header nav a',
+  'main h1', 'main h2', 'main h3', 'main p', '.header nav a', '.concept-kicker', '.concept-hint>span:last-child',
   '.hero-actions a', '.project-info .button', '.card-info .text-link',
   '.about-details>span', '.faq summary', '.contact .button', '.footer p',
   '.mock-top>span:not(.mock-logo)', '.mock-toolbar>span',
