@@ -1,0 +1,193 @@
+/* Portfolio interface studies: editorial cards and polished light mockups. */
+.ui-workbench{padding-top:35px;padding-bottom:100px}
+.workbench-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:50px;text-align:left;margin-bottom:42px}
+.workbench-heading .eyebrow{color:#dfbb73;font-size:.75rem;letter-spacing:.15em;margin-bottom:22px}
+.workbench-heading h2{font-size:clamp(2.4rem,4vw,3.5rem);line-height:1.05;letter-spacing:-.055em}
+.workbench-heading h2:after{display:none}
+.workbench-heading .knowledge-intro{max-width:380px;margin:0;color:#9eacc1;font-size:1rem;line-height:1.8}
+.ui-workbench .interface-grid{gap:24px;margin-top:0}
+.ui-workbench .interface-card{display:flex;flex-direction:column;position:relative;background:linear-gradient(150deg,#121d2d,#0b121e 65%);border:1px solid #2a374b;border-radius:22px;box-shadow:0 20px 70px #0002;overflow:hidden}
+.ui-workbench .interface-card:hover{transform:translateY(-4px);border-color:#506583;box-shadow:0 24px 70px #0004}
+.ui-workbench .interface-copy{padding:30px 30px 24px;order:0}
+.ui-workbench .interface-copy .project-type{display:flex;align-items:center;gap:9px;color:#b6c5d9;font-size:.75rem;letter-spacing:.12em;margin-bottom:14px}
+.category-icon{width:28px;height:28px;display:grid;place-items:center;border:1px solid #3a4c66;border-radius:8px;background:#22344c6b;color:#e5bf77;flex:none}
+.category-icon svg{width:16px;height:16px}
+.ui-workbench .interface-copy h3{font-size:1.65rem;letter-spacing:-.045em;line-height:1.15;margin-bottom:12px}
+.ui-workbench .interface-copy>p:last-child{font-size:.94rem;line-height:1.7;color:#a5b4ca}
+.ui-workbench .interface-preview{margin:0 24px;border-radius:12px;background:#fff;border:1px solid #dbe3ee;box-shadow:0 12px 35px #0003;min-height:394px;color:#172b49;font-family:'Segoe UI',Arial,sans-serif}
+.ui-workbench .mock-top{height:53px;padding:0 17px;background:#fff;border-color:#edf0f5;gap:11px;font-size:.75rem;color:#51647f}
+.ui-workbench .mock-logo{font-size:1.25rem;font-weight:800;letter-spacing:-.1em;color:#143557}
+.ui-workbench .mock-logo>span{color:#bc9250}
+.ui-workbench .demo-tag{margin-left:auto;padding:5px 7px;border-radius:5px;background:#f6f4ef;color:#87724d;font-size:.625rem;letter-spacing:.05em}
+.mock-avatar{display:grid;place-items:center;background:#edf3fc;border:1px solid #d6e3f5;color:#35547c;width:25px;height:25px;border-radius:50%;font-size:.625rem;font-weight:700;flex:none}
+.ui-workbench .mock-layout{grid-template-columns:48px 1fr;min-height:340px}
+.ui-workbench .mock-sidebar{background:#fafbfd;border-color:#edf0f5;padding-top:18px;gap:14px}
+.rail-icon{display:grid;place-items:center;width:30px;height:30px;color:#8494a9;border-radius:7px}
+.rail-icon svg{width:16px;height:16px}
+.rail-icon.selected{background:#e9f0fc;color:#2f66b7;box-shadow:inset 2px 0 #3d73c3}
+.rail-bottom{margin-top:auto;margin-bottom:18px;width:18px;height:18px;border-radius:50%;background:#e1e8f1}
+.ui-workbench .mock-content{padding:19px 17px 17px;background:#fff}
+.ui-workbench .mock-toolbar{display:flex;justify-content:space-between;gap:9px;align-items:center}
+.mock-toolbar>div:first-child{min-width:0}
+.mock-toolbar>div:first-child>strong{display:block;font-size:1rem;color:#1a2c46;font-weight:650;letter-spacing:-.025em}
+.mock-toolbar>div:first-child>span{display:block;font-size:.625rem;color:#8a96a7;margin-top:4px}
+.ui-workbench .period-switch{padding:3px;border:1px solid #e5eaf2;background:#f8fafc;border-radius:7px}
+.ui-workbench .period-switch button{font-size:.75rem;padding:6px 7px;color:#70809a;border-radius:5px}
+.ui-workbench .period-switch [aria-pressed=true]{background:#fff;color:#23477c;box-shadow:0 1px 5px #17345520}
+.ui-workbench .mock-stats{margin-top:19px;gap:11px}
+.ui-workbench .mock-stats>div{border:1px solid #e8edf3;border-radius:10px;padding:12px 13px;background:#fff;position:relative}
+.ui-workbench .mock-stats>div.stat-primary{border-color:#cee0ff;background:linear-gradient(135deg,#edf5ff,#f9fcff)}
+.ui-workbench .mock-stats strong{font-size:1.9rem;line-height:1.15;letter-spacing:-.055em;font-weight:650;color:#193957;margin-top:9px}
+.ui-workbench .mock-stats>div:last-child strong{color:#183d69}
+.stat-caption{display:flex;gap:7px;align-items:center}
+.stat-caption svg{width:13px;height:13px;color:#7194bd;flex:none}
+.ui-workbench .mock-stats .stat-caption>span{font-size:.7rem;color:#657b97}
+.mock-stats small{font-size:.6rem;color:#8594a8;display:block;margin-top:6px}
+.chart-container{margin-top:20px}
+.chart-heading{display:flex;align-items:center;justify-content:space-between}
+.ui-workbench .chart-title{margin:0;font-size:.75rem;font-weight:600;color:#395170}
+.chart-legend{font-size:.625rem;color:#8391a4;display:flex;align-items:center;gap:5px}
+.chart-legend i{width:6px;height:6px;background:#6497de;border-radius:2px}
+.ui-workbench .bar-chart{height:90px;margin-top:13px;gap:12px;padding:0 5px;border-color:#e6edf6;background:repeating-linear-gradient(to top,transparent 0 28px,#21446f0a 29px 30px)}
+.ui-workbench .bar-chart i{background:linear-gradient(#81aaf0,#4579c0);border-radius:4px 4px 0 0;max-width:35px;position:relative}
+.ui-workbench .bar-chart i:nth-child(3n){background:linear-gradient(#e0c48f,#bc9656)}
+.ui-workbench .bar-chart i:nth-last-child(2){background:linear-gradient(#3969ab,#214c86)}
+.ui-workbench .chart-labels{font-size:.6rem;color:#8a98aa;margin-top:8px}
+.interface-footnote{display:flex;align-items:center;gap:9px;padding:19px 28px 23px;font-size:.75rem;color:#8193ad;line-height:1.5}
+.interaction-symbol{display:flex;flex:none;color:#a9bdd7}
+.interaction-symbol svg{width:15px;height:15px}
+.ui-workbench .schedule-body{padding:20px 20px 19px}
+.ui-workbench .calendar-title{align-items:center;gap:12px}
+.calendar-title>div>strong{font-size:1rem;letter-spacing:-.025em;font-weight:650;color:#172d49;display:block}
+.calendar-title>div>span{font-size:.625rem;color:#8a96a7;display:block;margin-top:4px}
+.calendar-badge{display:grid;place-items:center;width:31px;height:31px;border:1px solid #e1e8f1;border-radius:9px;color:#7a91af}
+.calendar-badge svg{width:16px;height:16px}
+.ui-workbench .demo-days{margin-top:20px;gap:8px}
+.ui-workbench .demo-days button{border:0;background:#f5f7fb;border-radius:9px;padding:10px 3px;position:relative;color:#3b5271;font-size:1.1rem;font-weight:500;min-height:63px}
+.ui-workbench .demo-days button>span{font-size:.6rem;color:#8291a8;margin-bottom:5px;letter-spacing:.04em}
+.ui-workbench .demo-days [aria-pressed=true]{background:#264e83;color:#fff;box-shadow:0 5px 12px #264e832a}
+.ui-workbench .demo-days [aria-pressed=true]>span{color:#c2d6ef}
+.ui-workbench .demo-days button i{display:none}
+.ui-workbench .demo-days button[aria-pressed=true]:after{content:'';position:absolute;bottom:5px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#dfbf7b}
+.agenda-caption{display:flex;justify-content:space-between;margin-top:22px;margin-bottom:11px;color:#7e8da2;font-size:.625rem}
+.agenda-caption>span:last-child{padding-inline:4px;color:#9eacbf}
+.ui-workbench .appointment{margin-top:0;padding:11px 10px;border:1px solid #dce8fa;border-left:3px solid #729ad3;border-radius:8px;background:#f1f6ff;gap:12px;align-items:center;min-height:68px}
+.ui-workbench .appointment+.appointment{margin-top:9px}
+.ui-workbench .time{display:block;font-size:.75rem;font-weight:600;color:#3a5a88;min-width:34px;line-height:1.4;align-self:center}
+.time>span{display:block;font-weight:400;color:#96a4b8;font-size:.6rem;margin-top:3px}
+.ui-workbench .appointment-content{min-width:0}
+.ui-workbench .appointment .event-type{display:block;font-size:.5rem;letter-spacing:.1em;color:#5579a8;margin:0 0 4px;font-weight:600}
+.ui-workbench .appointment strong{font-size:.73rem;color:#274567;font-weight:600}
+.ui-workbench .appointment-content>#demo-day-label,.ui-workbench .appointment-content>span:last-child{font-size:.6rem;color:#8a9bb0;margin-top:4px;line-height:1.4}
+.ui-workbench .appointment-icon{color:#91a7c5;margin-left:auto;display:block;flex:none}
+.appointment-icon svg{width:15px;height:15px}
+.ui-workbench .appointment.subdued{background:#fbf8f1;border-color:#eee3cb;border-left-color:#ceaf75}
+.ui-workbench .subdued .event-type{color:#ac8a51}
+.ui-workbench .subdued .time{color:#a18450}
+.ui-workbench .store-card{grid-column:1/-1;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:35px;padding:32px;background:radial-gradient(ellipse at 0 100%,#1d344b50,transparent 65%),#0c1420}
+.ui-workbench .store-card .interface-copy{padding:5px 12px 5px 5px}
+.ui-workbench .store-card h3{font-size:2.3rem;letter-spacing:-.05em;line-height:1.08;max-width:330px;margin-bottom:20px}
+.ui-workbench .store-card .interface-copy>p{max-width:345px;font-size:1rem;line-height:1.8;color:#a5b4ca}
+.ui-workbench .store-card .project-type{font-size:.75rem!important;color:#b6c5d9!important}
+.store-features{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.store-features>span{font-size:.75rem;border:1px solid #35455d;border-radius:20px;padding:7px 11px;color:#9eb1c9}
+.ui-workbench .store-card .interface-footnote{padding:0;margin-top:38px;max-width:310px}
+.ui-workbench .store-preview{margin:0;min-height:0;border:1px solid #e4e4df;border-radius:12px;background:#f9f9f7}
+.ui-workbench .store-preview .mock-top{background:#fafaf8;height:47px;border-color:#e9e9e5;padding-inline:22px}
+.store-wordmark{font-size:.75rem;font-weight:750;letter-spacing:.16em;color:#373a3b}
+.store-wordmark>span{font-weight:400;font-size:.6rem;letter-spacing:.09em;color:#979a97}
+.ui-workbench .product-scene{height:280px;background:radial-gradient(ellipse at 40% 60%,#e3ddd0,transparent 70%),#f3f1ea;isolation:isolate;--product-color:#b79047;--product-light:#f5dca0}
+.ui-workbench .product-scene.blue-product{background:radial-gradient(ellipse at 40% 60%,#cbd8e7,transparent 70%),#eff2f5;--product-color:#285c9c;--product-light:#97bbeb}
+.showroom-arch{position:absolute;width:190px;height:248px;left:calc(50% - 95px);top:24px;border-radius:100px 100px 0 0;background:linear-gradient(130deg,#d3ccbc33,#ffffff4d);border:1px solid #ffffff66;box-shadow:inset -3px 0 20px #c0b7a030}
+.showroom-word{position:absolute;top:23px;left:23px;font-family:Georgia,serif;font-size:3.8rem;line-height:1;letter-spacing:-.075em;color:#6b64573d}
+.ui-workbench .lamp-shade{width:148px;height:80px;left:calc(50% - 74px);top:43px;border-radius:80px 80px 9px 9px;background:linear-gradient(100deg,var(--product-color) 0%,var(--product-light) 38%,var(--product-color) 80%,#71572b);box-shadow:inset 0 2px 3px #fff5,inset -5px -3px 15px #332a1830,0 15px 27px #4f3e2520;z-index:4}
+.ui-workbench .lamp-shade:after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:9px;border-radius:50%;background:linear-gradient(90deg,#aa8641,#f0d798,#967335);box-shadow:0 3px 9px #efd79e80}
+.ui-workbench .blue-product .lamp-shade:after{background:linear-gradient(90deg,#315a93,#a0bde8,#315a93)}
+.ui-workbench .lamp-stem{top:116px;left:calc(50% - 6px);width:12px;height:91px;background:linear-gradient(90deg,#806331,#ead39b 40%,#b7924e 70%,#72582b);box-shadow:3px 0 9px #785e3922;z-index:3}
+.ui-workbench .blue-product .lamp-stem{background:linear-gradient(90deg,#244d80,#a7c2e7 40%,#517aaf 70%,#244d80)}
+.ui-workbench .lamp-base{top:199px;left:calc(50% - 52px);width:104px;height:20px;background:linear-gradient(100deg,var(--product-color),var(--product-light) 40%,var(--product-color));box-shadow:0 9px 12px #5b492c33;border-bottom:3px solid #917240;z-index:4}
+.lamp-plinth{position:absolute;top:217px;left:calc(50% - 89px);width:178px;height:30px;border-radius:50%;background:linear-gradient(130deg,#f8f6ee,#d5cfc0);box-shadow:0 8px 15px #71654c16;z-index:1}
+.ui-workbench .product-halo{top:118px;left:calc(50% - 110px);width:220px;height:105px;background:radial-gradient(ellipse at top,#fff3bb99,transparent 75%);z-index:2}
+.ui-workbench .product-caption{bottom:14px;left:22px;font-size:.5rem;letter-spacing:.11em;color:#8a8375}
+.product-collection{position:absolute;right:22px;bottom:28px;font:italic .875rem/1.4 Georgia,serif;color:#a49c8b;text-align:right}
+.ui-workbench .product-info{background:#fafaf8;border-color:#e4e4df;padding:18px 22px}
+.ui-workbench .product-info strong{font-size:.94rem;font-weight:600;letter-spacing:-.025em;color:#313937}
+.ui-workbench .product-info>div>span{font-size:.7rem;color:#92988e;margin-top:5px}
+.ui-workbench .product-swatches{gap:10px}
+.ui-workbench .product-swatches button{width:25px;height:25px;border:4px solid #fafaf8;outline-offset:2px;background:linear-gradient(130deg,#d8bd7f,#b48c44);transition:transform .2s}
+.ui-workbench .product-swatches button:hover{transform:scale(1.13)}
+.ui-workbench .product-swatches button[data-lamp=blue]{background:linear-gradient(130deg,#89aedc,#315f9b)}
+.ui-workbench .product-swatches [aria-pressed=true]{outline:1px solid #7e8b90}
+.ui-workbench .concept-note{margin-top:23px;font-size:.75rem;color:#6f819c}
+@media(max-width:1050px){
+ .ui-workbench .interface-copy{padding:25px 23px 22px}
+ .ui-workbench .interface-preview{margin-inline:17px}
+ .ui-workbench .mock-content{padding-inline:13px}
+ .ui-workbench .mock-toolbar{flex-wrap:wrap;gap:10px}
+ .ui-workbench .period-switch{margin-left:auto}
+ .ui-workbench .schedule-body{padding-inline:16px}
+ .ui-workbench .interface-preview{min-height:410px}
+ .ui-workbench .store-preview{margin:0;min-height:0}
+ .ui-workbench .store-card{padding:25px;gap:24px}
+ .ui-workbench .store-card h3{font-size:2rem}
+}
+@media(max-width:800px){
+ .workbench-heading{display:block;margin-bottom:30px}
+ .workbench-heading .knowledge-intro{max-width:530px;margin-top:22px}
+ .ui-workbench .interface-grid{grid-template-columns:1fr}
+ .ui-workbench .interface-copy{padding:28px 28px 22px}
+ .ui-workbench .interface-preview{margin-inline:25px;min-height:0}
+ .ui-workbench .mock-toolbar{flex-wrap:nowrap}
+ .ui-workbench .mock-content{padding:23px}
+ .ui-workbench .schedule-body{padding:23px}
+ .ui-workbench .mock-layout{min-height:335px}
+ .ui-workbench .bar-chart{height:105px;gap:17px}
+ .ui-workbench .bar-chart i{max-width:none}
+ .ui-workbench .store-card{display:block;padding:28px}
+ .ui-workbench .store-card .interface-copy{padding:0 0 26px}
+ .ui-workbench .store-card h3{max-width:none}
+ .ui-workbench .store-card .interface-copy>p{max-width:500px}
+ .ui-workbench .store-card .interface-footnote{margin-top:22px;max-width:none}
+ .ui-workbench .store-preview{margin:0}
+ .interface-footnote{padding-inline:28px}
+}
+@media(max-width:440px){
+ .ui-workbench .interface-card{border-radius:17px}
+ .ui-workbench .interface-copy{padding:24px 20px 20px}
+ .ui-workbench .interface-copy h3{font-size:1.55rem}
+ .ui-workbench .interface-preview{margin-inline:14px}
+ .ui-workbench .mock-top{padding-inline:12px;gap:8px}
+ .ui-workbench .mock-avatar{display:none}
+ .ui-workbench .demo-tag{font-size:.55rem}
+ .ui-workbench .mock-layout{grid-template-columns:32px 1fr}
+ .rail-icon{width:25px;height:26px}.rail-icon svg{width:14px;height:14px}
+ .ui-workbench .mock-content{padding:16px 11px}
+ .ui-workbench .mock-toolbar{flex-wrap:wrap}
+ .ui-workbench .mock-toolbar>div:first-child>strong{font-size:.9rem}
+ .ui-workbench .mock-stats>div{padding:11px 9px}
+ .ui-workbench .mock-stats strong{font-size:1.7rem}
+ .ui-workbench .mock-stats{gap:7px}
+ .mock-stats small{font-size:.55rem}
+ .ui-workbench .bar-chart{height:92px;gap:11px}
+ .ui-workbench .schedule-body{padding:18px 14px}
+ .ui-workbench .demo-days{gap:6px}
+ .ui-workbench .appointment{gap:9px;padding:11px 8px}
+ .ui-workbench .appointment-icon{display:none}
+ .ui-workbench .appointment strong{font-size:.7rem}
+ .ui-workbench .store-card{padding:22px}
+ .ui-workbench .store-preview{margin:0}
+ .ui-workbench .store-preview .mock-top{padding-inline:15px}
+ .store-wordmark{font-size:.65rem}
+ .store-wordmark>span{font-size:.5rem}
+ .ui-workbench .product-info{padding-inline:16px}
+ .ui-workbench .product-scene{height:265px}
+ .showroom-word{font-size:3rem;left:16px}
+ .product-collection{right:15px;font-size:.75rem}
+ .interface-footnote{padding:17px 21px 22px;font-size:.7rem}
+}
+
+/* Keep interactive labels readable in the compact mockups. */
+.ui-workbench .period-switch button{font-size:.875rem}
+.ui-workbench .appointment strong{font-size:.8125rem}
+.ui-workbench .mock-stats .stat-caption>span{font-size:.75rem}
+.ui-workbench .mock-toolbar>div:first-child>span,.calendar-title>div>span{font-size:.7rem}
