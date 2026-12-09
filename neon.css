@@ -1,0 +1,50 @@
+/* Blue and gold text lighting, with gentle, finite animations. */
+.hero h1>span{
+  color:#f7dfab;
+  text-shadow:0 0 9px #dfbb7355,0 0 30px #d9a54e33,0 0 65px #bc8d281c;
+}
+.developer-role{color:#9fc5ff;text-shadow:0 0 12px #5b9eff70,0 0 35px #397ae438}
+.brand{ text-shadow:0 0 14px #dfbb7348;transition:text-shadow .3s ease}
+.brand:hover{ text-shadow:0 0 12px #f5d993aa,0 0 28px #dfbb7366}
+#conteudo h2{ text-shadow:0 0 22px #77aaff25}
+.project-info h3,.card-info h3,.interface-copy h3{transition:color .3s ease,text-shadow .3s ease}
+.featured-project:hover .project-info h3,.project-card:hover .card-info h3,.interface-card:hover .interface-copy h3{
+  color:#b7d3ff;text-shadow:0 0 12px #77aaff55,0 0 30px #4c8cf52b;
+}
+.hero .eyebrow,.contact .eyebrow{ text-shadow:0 0 16px #dfbb7355}
+.header nav a{position:relative;transition:color .25s ease,text-shadow .25s ease}
+.header nav a:hover{color:#d3e5ff;text-shadow:0 0 12px #77aaff88}
+.header nav a:after{content:'';position:absolute;bottom:-6px;left:0;width:100%;height:1px;transform:scaleX(0);transform-origin:left;background:#85b7ff;box-shadow:0 0 7px #77aaff;transition:transform .3s ease}
+.header nav a:hover:after,.header nav a:focus-visible:after{transform:scaleX(1)}
+.hero h1,.developer-role{position:relative}
+.hero h1>span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+  .hero h1>span{animation:gold-neon-breathe 4.8s ease-in-out 2}
+  .developer-role{animation:blue-neon-breathe 5.5s ease-in-out 2}
+  .hero h1{animation:text-rise .9s .08s both}
+  .hero .eyebrow{animation:text-rise .75s both}
+  .hero .developer-role{animation:text-rise .9s .2s both,blue-neon-breathe 5.5s 1s ease-in-out 2}
+  .hero .intro{animation:text-rise .9s .32s both}
+  .scroll-reveal.reveal-visible h2,.scroll-reveal.reveal-visible .project-info h3,.scroll-reveal.reveal-visible .card-info h3,.scroll-reveal.reveal-visible .interface-copy h3{animation:text-rise .8s .08s both}
+  .scroll-reveal.reveal-visible .eyebrow,.scroll-reveal.reveal-visible .project-type{animation:text-rise .7s both}
+  .scroll-reveal.reveal-visible>p,.scroll-reveal.reveal-visible .about-copy>p{animation:text-rise .85s .18s both}
+  .scroll-reveal.reveal-visible .about-copy>p:nth-child(2){animation-delay:.28s}
+  .scroll-reveal.reveal-visible h2:after,.knowledge h2.reveal-visible:after{animation:line-light .9s .2s both}
+  @keyframes text-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes gold-neon-breathe{
+    0%,100%{text-shadow:0 0 9px #dfbb7355,0 0 30px #d9a54e33,0 0 65px #bc8d281c}
+    50%{text-shadow:0 0 13px #f2cf8c88,0 0 35px #dfbb7360,0 0 75px #c7974030}
+  }
+  @keyframes blue-neon-breathe{
+    0%,100%{text-shadow:0 0 12px #5b9eff70,0 0 35px #397ae438}
+    50%{text-shadow:0 0 17px #8ec0ffaa,0 0 45px #5b9eff65}
+  }
+  @keyframes line-light{from{transform:scaleX(0);transform-origin:left;box-shadow:none}to{transform:scaleX(1);transform-origin:left;box-shadow:0 0 13px #dfbb7366}}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1>span{ text-shadow:0 0 12px #dfbb7370,0 0 35px #dfbb7335}
+  .developer-role{ text-shadow:0 0 14px #77aaff80,0 0 35px #77aaff35}
+}
+@media(max-width:700px){
+  .hero h1>span{text-shadow:0 0 8px #dfbb7355,0 0 22px #dfbb7325}
+}
