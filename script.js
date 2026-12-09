@@ -143,3 +143,44 @@ computerScene.addEventListener('pointerleave', () => {
   computer.style.removeProperty('--computer-rx');
   computer.style.removeProperty('--computer-ry');
 });
+
+// Type and erase only the visual subtitle; screen readers get a stable phrase.
+const typedRole = document.querySelector('#typed-role');
+if (typedRole) {
+  const rolePhrase = 'Desenvolvedor de sites';
+  const letters = Array.from(rolePhrase);
+  let letterIndex = 0;
+  let typingCycle = 0;
+  let deletingRole = false;
+  let roleTimer;
+  function scheduleRole(delay) {
+    clearTimeout(roleTimer);
+    if (!document.hidden) roleTimer = setTimeout(advanceRole, delay);
+  }
+  function advanceRole() {
+    if (document.hidden) return;
+    if (!deletingRole) {
+      letterIndex++;
+      typedRole.textContent = letters.slice(0, letterIndex).join('');
+      if (letterIndex === letters.length) {
+        typingCycle++;
+        if (typingCycle >= 3) return;
+        deletingRole = true;
+        scheduleRole(2600);
+      } else scheduleRole(76 + (letterIndex % 4) * 12);
+    } else {
+      letterIndex--;
+      typedRole.textContent = letters.slice(0, letterIndex).join('');
+      if (letterIndex === 0) {
+        deletingRole = false;
+        scheduleRole(600);
+      } else scheduleRole(42);
+    }
+  }
+  typedRole.textContent = '';
+  scheduleRole(450);
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(roleTimer);
+    if (!document.hidden && typingCycle < 3) scheduleRole(250);
+  });
+}
