@@ -77,6 +77,7 @@ document.querySelectorAll('[data-day]').forEach(button => button.addEventListene
 document.querySelectorAll('[data-lamp]').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('[data-lamp]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   document.querySelector('.product-scene').classList.toggle('blue-product', button.dataset.lamp === 'blue');
+  document.querySelector('#demo-finish').textContent = button.dataset.lamp === 'blue' ? 'Azul acetinado' : 'Dourado acetinado';
 }));
 // Reveal sections as they enter the viewport, including a short fade on reduced motion.
 const revealItems = [...document.querySelectorAll('.interface-card, .featured-project, .project-card, .about-grid, .section-heading, .knowledge > h2, .knowledge-intro, .faq, .contact')];
@@ -153,7 +154,7 @@ const typingSelector = [
   '.mock-top>span:not(.mock-logo)', '.mock-toolbar>span',
   '.mock-stats>div>span', '.chart-title', '.calendar-title>strong',
   '.calendar-title>span', '.appointment strong', '.product-info strong',
-  '.product-info>div>span', '.product-caption', '.chart-labels>span'
+  '.product-info>div>span:not(#demo-finish)', '.product-caption', '.chart-labels>span'
 ].join(',');
 const typingStates = [];
 const typingActive = new Set();
